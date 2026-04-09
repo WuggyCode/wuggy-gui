@@ -119,7 +119,7 @@ if os.sys.platform == 'darwin':
         bundle_identifier='org.wuggycode.wuggy',
         info_plist={
             'CFBundleDisplayName': 'Wuggy',
-            'CFBundleShortVersionString': '1.2.0',
+            'CFBundleShortVersionString': '1.0.0',
             'NSHighResolutionCapable': True,
             'NSRequiresAquaSystemAppearance': False,  # allow dark mode
         },

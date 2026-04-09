@@ -7,7 +7,7 @@
 set -e
 
 APP_NAME="Wuggy"
-VERSION="1.2.0"
+VERSION="1.0.0"
 DMG_NAME="${APP_NAME}-${VERSION}.dmg"
 APP_PATH="dist/${APP_NAME}.app"
 DMG_PATH="dist/${DMG_NAME}"
