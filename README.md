@@ -13,10 +13,11 @@ Pre-built desktop apps are available on the [GitHub Releases page](https://githu
 
 1. Install dependencies:
    ```
-   pip install -r requirements.txt
+   pip install git+https://github.com/WuggyCode/wuggy.git
+   pip install flask pywebview
    ```
 
-2. Launch the GUI from the repository root:
+2. Clone this repo and launch from its root:
    ```
    python run_gui.py
    ```
