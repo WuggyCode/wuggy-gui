@@ -14,7 +14,7 @@ setuptools.setup(
     url="https://github.com/WuggyCode/wuggy-gui",
     packages=setuptools.find_packages(),
     install_requires=[
-        "wuggy >= 1.1.2",
+        "wuggy >= 1.2.0",
         "flask >= 2.0",
         "pywebview >= 4.0",
     ],
