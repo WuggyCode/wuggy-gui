@@ -10,7 +10,7 @@ import argparse
 import socket
 import threading
 
-from wuggy.gui.app import app
+from wuggy_gui.app import app
 
 
 def find_free_port():
@@ -52,8 +52,8 @@ if __name__ == "__main__":
     else:
         try:
             import webview
-            from webview.menu import Menu, MenuAction
-        except ImportError:
+            Menu, MenuAction = webview.Menu, webview.MenuAction
+        except (ImportError, AttributeError):
             import sys
             print("pywebview is not installed. Run with --browser to use the default browser instead.")
             sys.exit(1)
