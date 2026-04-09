@@ -1,0 +1,3 @@
+wuggy >= 1.1.2
+flask >= 2.0
+pywebview >= 4.0
