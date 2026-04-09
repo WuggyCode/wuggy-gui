@@ -14,10 +14,12 @@ import os
 import sys
 import importlib.util
 
-# Find wuggy's installed location for language data
+# Prefer a local wuggy/ clone (with submodules) over the installed package,
+# because pip install does not include the language_data submodules.
+_local = os.path.join(SPECPATH, 'wuggy', 'wuggy', 'plugins', 'language_data')
 _wuggy_spec = importlib.util.find_spec('wuggy')
-_wuggy_dir = os.path.dirname(_wuggy_spec.origin)  # e.g. .../site-packages/wuggy
-_language_data_dir = os.path.join(_wuggy_dir, 'plugins', 'language_data')
+_installed = os.path.join(os.path.dirname(_wuggy_spec.origin), 'plugins', 'language_data')
+_language_data_dir = _local if os.path.isdir(_local) else _installed
 
 # All official language plugin module names
 LANGUAGE_PLUGINS = [
