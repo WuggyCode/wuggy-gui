@@ -59,17 +59,26 @@ hidden_imports = [
     'werkzeug.serving',
     'werkzeug.routing',
     'click',
+    # pywebview and its platform backends
+    'webview',
+    'webview.platforms',
+    'webview.platforms.cocoa',
+    'webview.platforms.winforms',
+    'webview.platforms.gtk',
+    'webview.platforms.qt',
+    'clr',
 ] + [
     f'wuggy.plugins.language_data.{name}.{name}'
     for name in LANGUAGE_PLUGINS
 ]
 
 # Data files: templates, static assets, and all language data
+from PyInstaller.utils.hooks import collect_data_files
 datas = [
     ('wuggy_gui/templates', 'wuggy_gui/templates'),
     ('wuggy_gui/static',    'wuggy_gui/static'),
     (_language_data_dir, 'wuggy/plugins/language_data'),
-]
+] + collect_data_files('webview')
 
 a = Analysis(
     ['run_gui.py'],
