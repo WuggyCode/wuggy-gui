@@ -24,7 +24,8 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             --title "Wuggy ${GITHUB_REF_NAME#v}" \
             --generate-notes \
-            --repo "$GITHUB_REPOSITORY"
+            --repo "$GITHUB_REPOSITORY" \
+            --skip-if-release-exists
         env:
           GH_TOKEN: ${{ github.token }}
 
