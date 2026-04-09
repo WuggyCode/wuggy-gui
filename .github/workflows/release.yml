@@ -21,11 +21,11 @@ jobs:
     steps:
       - name: Create GitHub release
         run: |
+          gh release delete "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --yes || true
           gh release create "$GITHUB_REF_NAME" \
             --title "Wuggy ${GITHUB_REF_NAME#v}" \
             --generate-notes \
-            --repo "$GITHUB_REPOSITORY" \
-            --skip-if-release-exists
+            --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
 
