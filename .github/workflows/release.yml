@@ -42,7 +42,8 @@ jobs:
           python-version: '3.11'
 
       - name: Install Python dependencies
-        run: pip install -r requirements.txt pyinstaller
+        run: |
+          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyinstaller
 
       - name: Install create-dmg
         run: brew install create-dmg
@@ -69,7 +70,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install Python dependencies
-        run: pip install -r requirements.txt pyinstaller
+        run: pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyinstaller
 
       - name: Build with PyInstaller
         run: python -m PyInstaller wuggy_gui.spec --noconfirm
