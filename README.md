@@ -9,6 +9,19 @@ Pre-built desktop apps are available on the [GitHub Releases page](https://githu
 - **macOS** — download `Wuggy-<version>.dmg`, open it, and drag Wuggy to your Applications folder.
 - **Windows** — download `Wuggy-<version>-windows.zip`, extract it, and run `Wuggy.exe`.
 
+### macOS: "Wuggy.app" Not Opened
+
+Because Wuggy is not signed with an Apple Developer certificate, macOS may block it on first launch. To open it anyway:
+
+1. Go to **System Settings → Privacy & Security**.
+2. Scroll down to the section that says Wuggy was blocked, and click **Open Anyway**.
+
+Alternatively, run this command in Terminal (adjust the path if you installed it elsewhere):
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Wuggy.app
+```
+
 # Running from source
 
 1. Install dependencies:
