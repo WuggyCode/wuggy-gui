@@ -17,17 +17,10 @@ if [[ ! -x "${CREATE_DMG}" ]]; then
     CREATE_DMG="create-dmg"
 fi
 
-# PyInstaller was installed for the system Python (3.9). Use it explicitly
-# so that a Homebrew Python on PATH doesn't shadow it.
-PYTHON="/Library/Developer/CommandLineTools/usr/bin/python3"
-if [[ ! -x "${PYTHON}" ]]; then
-    PYTHON="$(command -v python3)"
-fi
-
 # --- 1. Build the app bundle (unless skipped) ---
 if [[ "$1" != "--skip-pyinstaller" ]]; then
     echo "==> Building ${APP_NAME}.app with PyInstaller…"
-    "${PYTHON}" -m PyInstaller wuggy.spec --noconfirm
+    python3 -m PyInstaller wuggy_gui.spec --noconfirm
     echo "==> Build complete: ${APP_PATH}"
 fi
 
