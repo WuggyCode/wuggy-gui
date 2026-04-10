@@ -53,9 +53,11 @@ if __name__ == "__main__":
         try:
             import webview
             Menu, MenuAction = webview.Menu, webview.MenuAction
-        except (ImportError, AttributeError):
-            import sys
-            print("pywebview is not installed. Run with --browser to use the default browser instead.")
+        except Exception:
+            import sys, traceback
+            traceback.print_exc()
+            print("\npywebview is not installed or failed to load. "
+                  "Run with --browser to use the default browser instead.")
             sys.exit(1)
 
         t = threading.Thread(target=start_flask, args=(args.host, port, args.debug), daemon=True)
