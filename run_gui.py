@@ -52,11 +52,13 @@ if __name__ == "__main__":
     else:
         try:
             import webview
-            Menu, MenuAction = webview.Menu, webview.MenuAction
-        except Exception:
-            import sys, traceback
-            traceback.print_exc()
-            print("\npywebview is not installed or failed to load. "
+            try:
+                Menu, MenuAction = webview.Menu, webview.MenuAction
+            except AttributeError:
+                from webview.menu import Menu, MenuAction
+        except ImportError:
+            import sys
+            print("pywebview is not installed. "
                   "Run with --browser to use the default browser instead.")
             sys.exit(1)
 
