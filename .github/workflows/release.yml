@@ -44,8 +44,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          git clone --recurse-submodules https://github.com/WuggyCode/wuggy.git
-          pip install ./wuggy flask pywebview pyinstaller certifi
+          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyinstaller certifi
 
       - name: Install create-dmg
         run: brew install create-dmg
@@ -73,8 +72,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          git clone --recurse-submodules https://github.com/WuggyCode/wuggy.git
-          pip install ./wuggy flask pywebview pyinstaller certifi
+          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyinstaller certifi
 
       - name: Build with PyInstaller
         run: python -m PyInstaller wuggy_gui.spec --noconfirm

@@ -11,34 +11,6 @@ Output:
 """
 
 import os
-import sys
-import importlib.util
-
-# Prefer a local wuggy/ clone (with submodules) over the installed package,
-# because pip install does not include the language_data submodules.
-_local = os.path.join(SPECPATH, 'wuggy', 'wuggy', 'plugins', 'language_data')
-_wuggy_spec = importlib.util.find_spec('wuggy')
-_installed = os.path.join(os.path.dirname(_wuggy_spec.origin), 'plugins', 'language_data')
-_language_data_dir = _local if os.path.isdir(_local) else _installed
-
-# All official language plugin module names
-LANGUAGE_PLUGINS = [
-    'orthographic_basque',
-    'orthographic_dutch',
-    'orthographic_english',
-    'orthographic_french',
-    'orthographic_german',
-    'orthographic_italian',
-    'orthographic_polish',
-    'orthographic_serbian_cyrillic',
-    'orthographic_serbian_latin',
-    'orthographic_spanish',
-    'orthographic_vietnamese',
-    'phonetic_english_celex',
-    'phonetic_english_cmu',
-    'phonetic_french',
-    'phonetic_italian',
-]
 
 # Collect everything from pywebview (modules, data, binaries)
 from PyInstaller.utils.hooks import collect_all, collect_data_files
@@ -53,6 +25,7 @@ hidden_imports = [
     'wuggy.generators.wuggygenerator',
     'wuggy.plugins',
     'wuggy.plugins.baselanguageplugin',
+    'wuggy.plugins.language_data',
     'wuggy.evaluators',
     'wuggy.evaluators.ld1nn',
     'wuggy.utilities',
@@ -78,7 +51,6 @@ hidden_imports = [
 datas = [
     ('wuggy_gui/templates', 'wuggy_gui/templates'),
     ('wuggy_gui/static',    'wuggy_gui/static'),
-    (_language_data_dir, 'wuggy/plugins/language_data'),
 ] + webview_datas + collect_data_files('certifi')
 
 a = Analysis(

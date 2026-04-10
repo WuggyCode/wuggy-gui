@@ -34,12 +34,6 @@ def _gui_plugin_dir() -> Path:
     import wuggy
     return Path(wuggy.__file__).parent / 'plugins' / 'language_data'
 
-
-_GUI_BUNDLED_PLUGINS_DIR = (
-    Path(sys._MEIPASS) / 'wuggy' / 'plugins' / 'language_data'
-    if getattr(sys, 'frozen', False) else None
-)
-
 generator = WuggyGenerator()
 generator_lock = threading.Lock()
 jobs = {}
@@ -87,20 +81,12 @@ def get_languages():
         current = getattr(generator, "language_plugin_name", None)
 
     user_dir = _gui_plugin_dir()
-    bundled = set()
-    if _GUI_BUNDLED_PLUGINS_DIR is not None and _GUI_BUNDLED_PLUGINS_DIR.exists():
-        bundled = {p.name for p in _GUI_BUNDLED_PLUGINS_DIR.iterdir() if p.is_dir()}
     downloaded = {p.name for p in user_dir.iterdir() if p.is_dir()} if user_dir.exists() else set()
 
-    # per-language availability: "bundled", "downloaded", or "remote"
+    # per-language availability: "downloaded" or "remote"
     availability = {}
     for lang in available:
-        if lang in downloaded:
-            availability[lang] = "downloaded"
-        elif lang in bundled:
-            availability[lang] = "bundled"
-        else:
-            availability[lang] = "remote"
+        availability[lang] = "downloaded" if lang in downloaded else "remote"
 
     return jsonify({
         "available": available,
@@ -137,9 +123,7 @@ def load_language():
 
     def do_load():
         with generator_lock:
-            user_dir = _gui_plugin_dir() / name
-            bundled = (_GUI_BUNDLED_PLUGINS_DIR / name) if _GUI_BUNDLED_PLUGINS_DIR else None
-            if not user_dir.exists() and not (bundled and bundled.exists()):
+            if not (_gui_plugin_dir() / name).exists():
                 generator.download_language_plugin(name, auto_download=True)
             generator.load(name)
 
