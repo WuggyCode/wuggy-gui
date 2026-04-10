@@ -44,14 +44,15 @@ LANGUAGE_PLUGINS = [
 from PyInstaller.utils.hooks import collect_all, collect_data_files
 webview_datas, webview_binaries, webview_hiddenimports = collect_all('webview')
 
-# Hidden imports: language plugins are loaded dynamically via importlib
+# Hidden imports: dynamically loaded modules that PyInstaller can't detect.
+# Language plugins are data files bundled via the datas section — not Python
+# modules — so they are NOT listed here.
 hidden_imports = [
     'wuggy',
     'wuggy.generators',
     'wuggy.generators.wuggygenerator',
     'wuggy.plugins',
     'wuggy.plugins.baselanguageplugin',
-    'wuggy.plugins.language_data',
     'wuggy.evaluators',
     'wuggy.evaluators.ld1nn',
     'wuggy.utilities',
@@ -63,23 +64,22 @@ hidden_imports = [
     'werkzeug.serving',
     'werkzeug.routing',
     'click',
+    # SSL certificates for HTTPS downloads inside the bundle
+    'certifi',
     # PyObjC frameworks used by pywebview on macOS
     'objc',
     'Foundation',
     'AppKit',
     'WebKit',
     'Cocoa',
-] + webview_hiddenimports + [
-    f'wuggy.plugins.language_data.{name}.{name}'
-    for name in LANGUAGE_PLUGINS
-]
+] + webview_hiddenimports
 
 # Data files: templates, static assets, and all language data
 datas = [
     ('wuggy_gui/templates', 'wuggy_gui/templates'),
     ('wuggy_gui/static',    'wuggy_gui/static'),
     (_language_data_dir, 'wuggy/plugins/language_data'),
-] + webview_datas
+] + webview_datas + collect_data_files('certifi')
 
 a = Analysis(
     ['run_gui.py'],
@@ -89,7 +89,7 @@ a = Analysis(
     hiddenimports=hidden_imports,
     hookspath=[],
     hooksconfig={},
-    runtime_hooks=[],
+    runtime_hooks=['rthook_ssl.py'],
     excludes=[
         'tkinter', 'matplotlib', 'PIL', 'PyQt5', 'PyQt6',
         'PySide2', 'PySide6', 'wx', 'gi',

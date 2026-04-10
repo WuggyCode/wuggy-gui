@@ -137,7 +137,9 @@ def load_language():
 
     def do_load():
         with generator_lock:
-            if not (_gui_plugin_dir() / name).exists():
+            user_dir = _gui_plugin_dir() / name
+            bundled = (_GUI_BUNDLED_PLUGINS_DIR / name) if _GUI_BUNDLED_PLUGINS_DIR else None
+            if not user_dir.exists() and not (bundled and bundled.exists()):
                 generator.download_language_plugin(name, auto_download=True)
             generator.load(name)
 
