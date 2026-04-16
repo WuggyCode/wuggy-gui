@@ -44,7 +44,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyinstaller certifi
+          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyobjc-framework-WebKit pyinstaller certifi
 
       - name: Install create-dmg
         run: brew install create-dmg
@@ -72,7 +72,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyinstaller certifi
+          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pythonnet pyinstaller certifi
 
       - name: Build with PyInstaller
         run: python -m PyInstaller wuggy_gui.spec --noconfirm

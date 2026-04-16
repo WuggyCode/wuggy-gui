@@ -16,6 +16,15 @@ import os
 from PyInstaller.utils.hooks import collect_all, collect_data_files
 webview_datas, webview_binaries, webview_hiddenimports = collect_all('webview')
 
+# On Windows, pywebview's WinForms backend requires pythonnet + clr_loader.
+# collect_all ensures the native Python.Runtime.dll is bundled correctly.
+if os.sys.platform == 'win32':
+    pn_datas, pn_binaries, pn_hiddenimports = collect_all('pythonnet')
+    cl_datas, cl_binaries, cl_hiddenimports = collect_all('clr_loader')
+    webview_datas += pn_datas + cl_datas
+    webview_binaries += pn_binaries + cl_binaries
+    webview_hiddenimports += pn_hiddenimports + cl_hiddenimports + ['clr', 'pythonnet']
+
 # Hidden imports: dynamically loaded modules that PyInstaller can't detect.
 # Language plugins are data files bundled via the datas section — not Python
 # modules — so they are NOT listed here.
@@ -39,19 +48,21 @@ hidden_imports = [
     'click',
     # SSL certificates for HTTPS downloads inside the bundle
     'certifi',
-    # PyObjC frameworks used by pywebview on macOS
-    'objc',
-    'Foundation',
-    'AppKit',
-    'WebKit',
-    'Cocoa',
 ] + webview_hiddenimports
+
+# PyObjC frameworks used by pywebview on macOS (not available on Windows)
+if os.sys.platform == 'darwin':
+    hidden_imports += ['objc', 'Foundation', 'AppKit', 'WebKit', 'Cocoa']
 
 # Data files: templates, static assets, and all language data
 datas = [
     ('wuggy_gui/templates', 'wuggy_gui/templates'),
     ('wuggy_gui/static',    'wuggy_gui/static'),
 ] + webview_datas + collect_data_files('certifi')
+
+# UPX breaks macOS bundles (strips ad-hoc signatures, fails on arm64).
+# On Windows it is useful for size reduction, with exclusions for .NET DLLs.
+use_upx = os.sys.platform == 'win32'
 
 a = Analysis(
     ['run_gui.py'],
@@ -84,7 +95,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=use_upx,
     console=False,  # no terminal window
     argv_emulation=False,
     target_arch=None,
@@ -97,8 +108,9 @@ coll = COLLECT(
     a.binaries,
     a.datas,
     strip=False,
-    upx=True,
-    upx_exclude=[],
+    upx=use_upx,
+    # .NET assemblies and pythonnet native DLLs are corrupted by UPX compression
+    upx_exclude=['Python.Runtime.dll', '*.pyd'],
     name='Wuggy',
 )
 

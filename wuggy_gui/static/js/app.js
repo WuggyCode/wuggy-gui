@@ -604,15 +604,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // About modal (wired up inside DOMContentLoaded so the element exists)
     const aboutModal    = document.getElementById("about-modal");
     const aboutCloseBtn = document.getElementById("about-close-btn");
+    const aboutBtn      = document.getElementById("about-btn");
+    aboutBtn.addEventListener("click", () => { aboutModal.hidden = false; });
     aboutCloseBtn.addEventListener("click", () => { aboutModal.hidden = true; });
     aboutModal.addEventListener("click", e => { if (e.target === aboutModal) aboutModal.hidden = true; });
 });
-
-// Global: called by pywebview's evaluate_js from the native menu
-function showAbout() {
-    const modal = document.getElementById("about-modal");
-    if (modal) modal.hidden = false;
-}
 
 // Open external links via the backend so pywebview doesn't navigate away
 document.addEventListener("click", e => {
