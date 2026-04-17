@@ -111,10 +111,23 @@ if __name__ == "__main__":
                       "Run with --browser to use the default browser instead.")
                 sys.exit(1)
 
+            class Api:
+                def save_file_dialog(self, default_name="wuggy_results.csv"):
+                    """Open a native save-file dialog and return the chosen path."""
+                    result = webview.windows[0].create_file_dialog(
+                        webview.SAVE_DIALOG,
+                        save_filename=default_name,
+                        file_types=("CSV Files (*.csv)",),
+                    )
+                    if result:
+                        return result if isinstance(result, str) else result[0]
+                    return None
+
             t = threading.Thread(target=start_flask, args=(args.host, port, args.debug), daemon=True)
             t.start()
 
-            webview.create_window("Wuggy", url, width=1280, height=800, min_size=(800, 600))
+            webview.create_window("Wuggy", url, width=1280, height=800, min_size=(800, 600),
+                                  js_api=Api())
             webview.start()
 
     except Exception as exc:

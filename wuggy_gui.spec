@@ -12,6 +12,8 @@ Output:
 
 import os
 
+app_version = os.environ.get('WUGGY_VERSION', '0.0.0-dev')
+
 # Collect everything from pywebview (modules, data, binaries)
 from PyInstaller.utils.hooks import collect_all, collect_data_files
 webview_datas, webview_binaries, webview_hiddenimports = collect_all('webview')
@@ -101,6 +103,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon='assets/wuggy.ico' if os.sys.platform == 'win32' else None,
 )
 
 coll = COLLECT(
@@ -122,7 +125,7 @@ if os.sys.platform == 'darwin':
         bundle_identifier='org.wuggycode.wuggy',
         info_plist={
             'CFBundleDisplayName': 'Wuggy',
-            'CFBundleShortVersionString': '1.0.0',
+            'CFBundleShortVersionString': app_version,
             'NSHighResolutionCapable': True,
             'NSRequiresAquaSystemAppearance': False,  # allow dark mode
         },

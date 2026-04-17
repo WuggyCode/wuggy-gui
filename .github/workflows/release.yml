@@ -49,6 +49,9 @@ jobs:
       - name: Install create-dmg
         run: brew install create-dmg
 
+      - name: Set version from tag
+        run: echo "WUGGY_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
       - name: Build DMG
         run: ./build_dmg.sh
 
@@ -74,14 +77,17 @@ jobs:
         run: |
           pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pythonnet pyinstaller certifi
 
+      - name: Set version from tag
+        shell: bash
+        run: echo "WUGGY_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
       - name: Build with PyInstaller
         run: python -m PyInstaller wuggy_gui.spec --noconfirm
 
       - name: Package as zip
         shell: pwsh
         run: |
-          $version = $env:GITHUB_REF_NAME -replace '^v', ''
-          Compress-Archive -Path dist\Wuggy -DestinationPath "dist\Wuggy-$version-windows.zip"
+          Compress-Archive -Path dist\Wuggy -DestinationPath "dist\Wuggy-$env:WUGGY_VERSION-windows.zip"
 
       - name: Upload zip to release
         shell: bash

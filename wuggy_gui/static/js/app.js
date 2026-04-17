@@ -422,19 +422,37 @@ document.addEventListener("DOMContentLoaded", () => {
     exportBtn.addEventListener("click", async () => {
         if (!currentResults.length) return;
         const defaultName = `wuggy_${(languageSelect.value || "results").replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.csv`;
-        const filename = prompt("Save CSV as:", defaultName);
-        if (filename === null) return;
         const columns = getVisibleColumns().map(c => c.key);
-        try {
-            const res = await fetch("/api/export-csv", {
-                method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ results: flattenResults(currentResults), columns }),
-            });
-            const blob = await res.blob();
-            const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: filename || defaultName });
-            a.click();
-            URL.revokeObjectURL(a.href);
-        } catch (e) { alert("Export error: " + e.message); }
+        const payload = { results: flattenResults(currentResults), columns };
+
+        // In pywebview, use a native save dialog and write to disk server-side.
+        // In a browser, fall back to a blob download.
+        if (window.pywebview) {
+            try {
+                const savePath = await window.pywebview.api.save_file_dialog(defaultName);
+                if (!savePath) return;  // user cancelled
+                payload.save_path = savePath;
+                const res = await fetch("/api/export-csv", {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+            } catch (e) { alert("Export error: " + e.message); }
+        } else {
+            const filename = prompt("Save CSV as:", defaultName);
+            if (filename === null) return;
+            try {
+                const res = await fetch("/api/export-csv", {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                });
+                const blob = await res.blob();
+                const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: filename || defaultName });
+                a.click();
+                URL.revokeObjectURL(a.href);
+            } catch (e) { alert("Export error: " + e.message); }
+        }
     });
 
     // --- Results rendering ---

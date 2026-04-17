@@ -7,7 +7,7 @@
 set -e
 
 APP_NAME="Wuggy"
-VERSION="1.0.0"
+VERSION="${WUGGY_VERSION:-0.0.0-dev}"
 DMG_NAME="${APP_NAME}-${VERSION}.dmg"
 APP_PATH="dist/${APP_NAME}.app"
 DMG_PATH="dist/${DMG_NAME}"
@@ -35,13 +35,12 @@ rm -f "${DMG_PATH}"
 
 "${CREATE_DMG}" \
     --volname "${APP_NAME} ${VERSION}" \
-    --background "assets/dmg_background.png" \
     --window-pos 200 120 \
-    --window-size 540 380 \
-    --icon-size 80 \
-    --icon "${APP_NAME}.app" 145 255 \
+    --window-size 540 300 \
+    --icon-size 100 \
+    --icon "${APP_NAME}.app" 135 150 \
     --hide-extension "${APP_NAME}.app" \
-    --app-drop-link 395 255 \
+    --app-drop-link 405 150 \
     --hdiutil-quiet \
     "${DMG_PATH}" \
     "${APP_PATH}"
