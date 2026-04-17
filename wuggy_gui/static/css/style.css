@@ -6,11 +6,23 @@
 
 [hidden] { display: none !important; }
 
+/* ── Material Design colour palette ─────────────────────────────────────────
+   Blue Grey 800  #37474F  (header background)
+   Blue Grey 700  #455A64  (primary buttons / active states)
+   Blue Grey 600  #546E7A  (hover / secondary accents)
+   Blue Grey 500  #607D8B  (input focus, links)
+   Blue Grey 200  #B0BEC5  (borders, separators)
+   Blue Grey 50   #ECEFF1  (hover rows, light surfaces)
+   Teal 300       #4DB6AC  (logo only – brand mark)
+   Amber 700      #FFA000  (warm accent – undo)
+   Red   600      #E53935  (error / log badge)
+   ──────────────────────────────────────────────────────────────────────── */
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 14px;
-    color: #333;
-    background: #f5f6f8;
+    color: #212121;
+    background: #F5F5F5;
     line-height: 1.5;
     display: flex;
     flex-direction: column;
@@ -18,18 +30,18 @@ body {
 }
 
 header {
-    background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+    background: linear-gradient(135deg, #37474F 0%, #455A64 50%, #37474F 100%);
     color: #fff;
     padding: 10px 24px;
     display: flex;
     align-items: center;
     gap: 14px;
     flex-shrink: 0;
-    border-bottom: 2px solid rgba(255,255,255,0.08);
+    border-bottom: 2px solid rgba(255,255,255,0.10);
 }
 
 .header-logo {
-    height: 36px;
+    height: 46px;
     width: auto;
     flex-shrink: 0;
     filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
@@ -107,19 +119,19 @@ footer {
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .btn-primary {
-    background: #2c3e50;
+    background: #455A64;
     color: #fff;
-    border-color: #2c3e50;
+    border-color: #455A64;
 }
-.btn-primary:hover:not(:disabled) { background: #3d5166; }
+.btn-primary:hover:not(:disabled) { background: #546E7A; }
 
 .btn-sm { padding: 3px 10px; font-size: 12px; }
 
-.btn-undo { border-color: #e67e22; color: #e67e22; }
-.btn-undo:hover:not(:disabled) { background: #fef5ec; }
+.btn-undo { border-color: #FFA000; color: #FFA000; }
+.btn-undo:hover:not(:disabled) { background: #fff8e1; }
 
-.btn-newtab { border-color: #2980b9; color: #2980b9; }
-.btn-newtab:hover:not(:disabled) { background: #eaf4fb; }
+.btn-newtab { border-color: #546E7A; color: #546E7A; }
+.btn-newtab:hover:not(:disabled) { background: #ECEFF1; }
 
 /* --- Tab bar --- */
 .tab-bar {
@@ -158,14 +170,14 @@ footer {
 
 .tab.active {
     background: #fff;
-    color: #2c3e50;
+    color: #37474F;
     border-bottom-color: #fff;
     z-index: 1;
 }
 
 .output-badge {
     display: inline-block;
-    background: #2980b9;
+    background: #607D8B;
     color: #fff;
     border-radius: 10px;
     font-size: 10px;
@@ -177,7 +189,7 @@ footer {
 
 .log-badge {
     display: inline-block;
-    background: #e74c3c;
+    background: #E53935;
     color: #fff;
     border-radius: 10px;
     font-size: 10px;
@@ -280,7 +292,7 @@ footer {
 }
 
 #input-table input[type="text"]:focus {
-    border-color: #2c3e50;
+    border-color: #607D8B;
     background: #fff;
     outline: none;
 }
@@ -291,7 +303,7 @@ footer {
 }
 #input-table .syl-input:focus { color: #333; font-style: normal; }
 
-#input-table .regex-input { color: #2980b9; }
+#input-table .regex-input { color: #607D8B; }
 
 .del-row-btn {
     background: none;
@@ -302,7 +314,7 @@ footer {
     padding: 0 3px;
     line-height: 1;
 }
-.del-row-btn:hover { color: #e74c3c; }
+.del-row-btn:hover { color: #E53935; }
 
 /* --- Settings panel --- */
 .settings-panel {
@@ -381,9 +393,9 @@ footer {
     min-height: 16px;
     margin-bottom: 3px;
 }
-.status-msg.loading { color: #e67e22; }
-.status-msg.error   { color: #e74c3c; }
-.status-msg.success { color: #27ae60; }
+.status-msg.loading { color: #FFA000; }
+.status-msg.error   { color: #E53935; }
+.status-msg.success { color: #455A64; }
 
 .lexicon-details {
     margin: 3px 0 7px 0;
@@ -439,12 +451,12 @@ footer {
 }
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #2c3e50, #3498db);
+    background: linear-gradient(90deg, #607D8B, #455A64);
     border-radius: 3px;
     transition: width 0.4s ease;
     width: 0%;
 }
-.progress-fill.done { background: #27ae60; }
+.progress-fill.done { background: #455A64; }
 .progress-text { font-size: 11px; color: #666; }
 
 /* --- Output tab --- */
@@ -488,14 +500,14 @@ footer {
     user-select: none;
     z-index: 1;
 }
-#results-table th:hover { background: #eef0ff; }
+#results-table th:hover { background: #ECEFF1; }
 #results-table th .sort-arrow { margin-left: 4px; font-size: 9px; opacity: 0.3; }
 #results-table th.sorted-asc .sort-arrow,
-#results-table th.sorted-desc .sort-arrow { opacity: 1; color: #2c3e50; }
+#results-table th.sorted-desc .sort-arrow { opacity: 1; color: #37474F; }
 #results-table tr:nth-child(even) { background: #fafafa; }
-#results-table tr:hover { background: #f0f4ff; }
-#results-table tr.word-group-start td { border-top: 2px solid #dde; }
-#results-table tr.error-row { background: #fdf2f2; color: #c0392b; }
+#results-table tr:hover { background: #ECEFF1; }
+#results-table tr.word-group-start td { border-top: 2px solid #B0BEC5; }
+#results-table tr.error-row { background: #fdf2f2; color: #E53935; }
 
 .results-empty {
     padding: 40px;
@@ -529,9 +541,9 @@ footer {
 }
 
 .log-time { color: #bbb; flex-shrink: 0; }
-.log-word { color: #2c3e50; font-weight: 600; flex-shrink: 0; min-width: 120px; }
+.log-word { color: #455A64; font-weight: 600; flex-shrink: 0; min-width: 120px; }
 .log-msg { flex: 1; }
-.log-msg.error { color: #e74c3c; }
+.log-msg.error { color: #E53935; }
 .log-msg.info  { color: #666; }
 
 /* --- Reset button (standalone at bottom of settings panel) --- */
@@ -570,7 +582,7 @@ footer {
 .about-credits td:first-child { color: #888; white-space: nowrap; }
 .about-note { color: #aaa; font-size: 11px; }
 .about-cite { font-size: 11px; color: #aaa; margin: 0 0 20px; }
-.doi-link { color: #3b82f6; text-decoration: none; font-size: 11px; }
+.doi-link { color: #546E7A; text-decoration: none; font-size: 11px; }
 .doi-link:hover { text-decoration: underline; }
 
 /* --- Responsive --- */

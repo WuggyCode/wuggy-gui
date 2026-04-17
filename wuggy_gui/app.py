@@ -288,6 +288,7 @@ def export_csv():
     data = request.get_json()
     results = data.get("results", [])
     columns = data.get("columns", [])
+    save_path = data.get("save_path")
 
     if not results:
         return jsonify({"error": "No results to export"}), 400
@@ -306,6 +307,17 @@ def export_csv():
                 flat[col] = val
         writer.writerow(flat)
 
-    output.seek(0)
-    buf = io.BytesIO(output.getvalue().encode("utf-8"))
+    csv_text = output.getvalue()
+
+    # If a save path was provided (native window mode), write directly to disk.
+    if save_path:
+        try:
+            with open(save_path, "w", encoding="utf-8", newline="") as f:
+                f.write(csv_text)
+            return jsonify({"ok": True, "path": save_path})
+        except OSError as e:
+            return jsonify({"error": str(e)}), 500
+
+    # Otherwise return as a download (browser mode).
+    buf = io.BytesIO(csv_text.encode("utf-8"))
     return send_file(buf, mimetype="text/csv", as_attachment=True, download_name="wuggy_results.csv")
