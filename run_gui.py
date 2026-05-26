@@ -128,7 +128,19 @@ if __name__ == "__main__":
 
             webview.create_window("Wuggy", url, width=1280, height=800, min_size=(800, 600),
                                   js_api=Api())
-            webview.start()
+
+            gui = 'edgechromium' if sys.platform == 'win32' else None
+            try:
+                webview.start(gui=gui)
+            except Exception:
+                if not gui:
+                    raise
+                try:
+                    webview.start()
+                except Exception:
+                    import webbrowser
+                    webbrowser.open(url)
+                    t.join()
 
     except Exception as exc:
         # In frozen/no-console mode this is the only way the user sees the error.

@@ -18,8 +18,8 @@ app_version = os.environ.get('WUGGY_VERSION', '0.0.0-dev')
 from PyInstaller.utils.hooks import collect_all, collect_data_files
 webview_datas, webview_binaries, webview_hiddenimports = collect_all('webview')
 
-# On Windows, pywebview's WinForms backend requires pythonnet + clr_loader.
-# collect_all ensures the native Python.Runtime.dll is bundled correctly.
+# On Windows we prefer the EdgeChromium backend (uses WebView2, no .NET needed).
+# pythonnet + clr_loader are still bundled as a fallback for the WinForms backend.
 if os.sys.platform == 'win32':
     pn_datas, pn_binaries, pn_hiddenimports = collect_all('pythonnet')
     cl_datas, cl_binaries, cl_hiddenimports = collect_all('clr_loader')
