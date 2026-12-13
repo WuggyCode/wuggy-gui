@@ -14,6 +14,12 @@ on:
     tags:
       - 'v[0-9]*'
 
+env:
+  # The Wuggy library commit the app is built with: the last 1.x commit
+  # on master (1.2.0). The GUI uses the 1.x interface, so the build must
+  # not follow master. Change this when the GUI is ported to Wuggy 2.0.
+  WUGGY_REF: 25de4ac1a608913bcdd633f312f3ac7dd2fead4a
+
 jobs:
   # ── Create the GitHub release first so both platform jobs can upload to it ──
   create-release:
@@ -44,7 +50,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pyobjc-framework-WebKit pyinstaller certifi
+          pip install "git+https://github.com/WuggyCode/wuggy.git@${{ env.WUGGY_REF }}" flask pywebview pyobjc-framework-WebKit pyinstaller certifi
 
       - name: Install create-dmg
         run: brew install create-dmg
@@ -75,7 +81,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install git+https://github.com/WuggyCode/wuggy.git flask pywebview pythonnet pyinstaller certifi
+          pip install "git+https://github.com/WuggyCode/wuggy.git@${{ env.WUGGY_REF }}" flask pywebview pythonnet pyinstaller certifi
 
       - name: Set version from tag
         shell: bash
